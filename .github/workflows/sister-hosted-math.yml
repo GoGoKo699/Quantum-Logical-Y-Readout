@@ -1,0 +1,58 @@
+name: Hosted mathematics for the sister integration
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/sister-hosted-math.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'merlin/staggered-y-hosted-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      CAPTURE_REVISION: 28ff3fcdb565fa0cd49bf020ee470966f6516be3
+    steps:
+      - name: Check out the reviewed source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 28ff3fcdb565fa0cd49bf020ee470966f6516be3
+          persist-credentials: false
+      - name: Check out the verified public validation helpers
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: GoGoKo699/Quantum-Unraveling-Cost
+          ref: be43a1f166c670fc15e6b866dc131598a2eb31e0
+          path: math-helpers
+          persist-credentials: false
+          sparse-checkout: verification/hosted_math
+      - name: Use Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install pinned browser and reference renderer
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Compare math on the exact hosted source
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          tool=math-helpers/verification/hosted_math/capture_hosted_math.cjs
+          node "$tool" --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$RUNNER_TEMP/hosted-first" || {
+            status=$?
+            if test -f "$RUNNER_TEMP/hosted-first/hosted-report.json" && grep -Eq 'HTTP (502|503|504)' "$RUNNER_TEMP/hosted-first/hosted-report.json"; then
+              node "$tool" --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$RUNNER_TEMP/hosted-final" --resume-from "$RUNNER_TEMP/hosted-first"
+            else
+              exit "$status"
+            fi
+          }
+      - name: Retain evidence for inspection
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-math
+          path: |
+            ${{ runner.temp }}/hosted-first
+            ${{ runner.temp }}/hosted-final
+          retention-days: 14
+          if-no-files-found: error
