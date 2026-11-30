@@ -38,21 +38,30 @@ jobs:
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
           tool=math-helpers/verification/hosted_math/capture_hosted_math.cjs
-          node "$tool" --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$RUNNER_TEMP/hosted-first" || {
-            status=$?
-            if test -f "$RUNNER_TEMP/hosted-first/hosted-report.json" && grep -Eq 'HTTP (502|503|504)' "$RUNNER_TEMP/hosted-first/hosted-report.json"; then
-              node "$tool" --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$RUNNER_TEMP/hosted-final" --resume-from "$RUNNER_TEMP/hosted-first"
-            else
-              exit "$status"
+          previous=""
+          for attempt in 1 2 3 4 5 6 7; do
+            out="$RUNNER_TEMP/hosted-attempt-$attempt"
+            resume=()
+            if test -n "$previous"; then
+              resume=(--resume-from "$previous")
             fi
-          }
+            if node "$tool" --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$out" "${resume[@]}"; then
+              exit 0
+            fi
+            if ! test -f "$out/hosted-report.json" || ! grep -Eq 'transport_failure: Error: HTTP (502|503|504)' "$out/hosted-report.json"; then
+              exit 1
+            fi
+            previous="$out"
+            if test "$attempt" -lt 7; then
+              sleep 35
+            fi
+          done
+          exit 1
       - name: Retain evidence for inspection
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: hosted-math
-          path: |
-            ${{ runner.temp }}/hosted-first
-            ${{ runner.temp }}/hosted-final
+          path: ${{ runner.temp }}/hosted-attempt-*
           retention-days: 14
           if-no-files-found: error
