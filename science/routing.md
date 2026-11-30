@@ -1,6 +1,6 @@
 # Nearest-neighbor circuits and fault counts
 
-Let $`d`$ be the side length of the supplied rotated surface-code patch and $`r`$ the chosen corner width, with $`1\le r\le d`$. Only the corner's $`r^2`$ data qubits need to interact. For $`i<j<r`$, the measurement block on $`(i,j)`$ and $`(j,i)`$ reads $`X\otimes Z`$ and $`Z\otimes X`$. The $`r`$ diagonal qubits are measured in $`Y`$. Outside the corner, measure the $`r(d-r)`$ sites in the selected rows in $`X`$ and the $`r(d-r)`$ sites in the selected columns in $`Z`$. The qubits in the complementary square need no gate or readout. There are
+Let $`d`$ be the side length of the supplied rotated surface-code patch and $`r`$ the chosen corner width, with $`1\le r\le d`$. Only the corner's $`r^2`$ data qubits need to interact. For $`i\lt j\lt r`$, the measurement block on $`(i,j)`$ and $`(j,i)`$ reads $`X\otimes Z`$ and $`Z\otimes X`$. The $`r`$ diagonal qubits are measured in $`Y`$. Outside the corner, measure the $`r(d-r)`$ sites in the selected rows in $`X`$ and the $`r(d-r)`$ sites in the selected columns in $`Z`$. The qubits in the complementary square need no gate or readout. There are
 
 ```math
 m = \frac{r(r-1)}{2}\quad\text{pair blocks},\qquad

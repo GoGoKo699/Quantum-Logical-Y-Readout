@@ -21,9 +21,9 @@ Choose $`1\le r\le d`$. For each $`i\in\{0,\ldots,r-1\}`$, use the logical parit
 | Sites | Measurement |
 | --- | --- |
 | $`q_{ii}`$ | $`Y_{ii}`$ |
-| $`(q_{ij},q_{ji})`$ for $`i<j<r`$ | $`X_{ij}Z_{ji}`$ and $`Z_{ij}X_{ji}`$ |
-| $`q_{ij}`$ with $`i<r\le j`$ | $`X_{ij}`$ |
-| $`q_{ji}`$ with $`i<r\le j`$ | $`Z_{ji}`$ |
+| $`(q_{ij},q_{ji})`$ for $`i\lt j\lt r`$ | $`X_{ij}Z_{ji}`$ and $`Z_{ij}X_{ji}`$ |
+| $`q_{ij}`$ with $`i\lt r\le j`$ | $`X_{ij}`$ |
+| $`q_{ji}`$ with $`i\lt r\le j`$ | $`Z_{ji}`$ |
 
 The pair observables commute. For sites $`a=q_{ij}`$, $`b=q_{ji}`$, apply $`H_b`$, then CNOT from $`a`$ to $`b`$, then $`H_a`$, and measure both sites in $`Z`$. The two bits report $`X_aZ_b`$ and $`Z_aX_b`$, respectively. The first contributes to $`L_i`$ and the second to $`L_j`$.
 
@@ -67,14 +67,12 @@ On any odd patch with $`d\ge 3`$, a different choice of strings reaches location
 
 Use the following $`X`$ and $`Z`$ supports for the logical parities $`A`$ and $`B`$.
 
-```math
-\begin{aligned}
-A_X&=\{(0,0),(0,1)\}\cup\{(1,j):2\le j<d\},\\
-A_Z&=\{(i,0):0\le i<d\},\\
-B_X&=\{(1,0)\}\cup\{(2,j):1\le j<d\},\\
-B_Z&=\{(0,2),(1,2)\}\cup\{(i,1):2\le i<d\}.
-\end{aligned}
-```
+| Support | Sites |
+| --- | --- |
+| $`A_X`$ | $`\{(0,0),(0,1)\}\cup\{(1,j):2\le j\lt d\}`$ |
+| $`A_Z`$ | $`\{(i,0):0\le i\lt d\}`$ |
+| $`B_X`$ | $`\{(1,0)\}\cup\{(2,j):1\le j\lt d\}`$ |
+| $`B_Z`$ | $`\{(0,2),(1,2)\}\cup\{(i,1):2\le i\lt d\}`$ |
 
 The diagonal steps of $`A_X`$ and $`B_X`$ pass through the $`Z`$ plaquettes at $`(0,1)`$ and $`(1,0)`$, respectively. The diagonal step of $`B_Z`$ passes through the $`X`$ plaquette at $`(1,1)`$. Each string meets every check of the opposite type an even number of times. The strings connect the same boundary types as the corresponding straight strings and represent $`X_L`$ and $`Z_L`$. The two logical $`Y`$ representatives use $`B_A`$ and $`B_B`$, respectively, and their remaining factors are on disjoint sites. Measure those factors as single-site Paulis, including $`Y`$ at $`q_{0,0}`$ and $`q_{2,1}`$. Also measure $`Y`$ on $`q_{1,1}`$.
 
