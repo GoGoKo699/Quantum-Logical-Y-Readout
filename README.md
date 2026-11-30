@@ -17,6 +17,12 @@ The corner circuit takes $`r`$ rows and columns from the corner of a $`d\times d
 
 The gate count is optimal for $`r`$ disjoint logical parity reports in one layer. The optimum over all decoders is open. [For this corner circuit](science/noise.md), increasing $`r`$ at a fixed nonzero independent bit-flip rate makes the best possible decision approach a coin flip, even with the full record.
 
+## A threshold from one extra row layer
+
+With the same full transpose fold, an added layer of staggered nearest-neighbor Bell blocks makes the logical error exponentially small in the patch width at sufficiently small fixed independent report noise. The [threshold proof](science/staggered-row-readout.md) gives an explicit sufficient rate of 0.2% and accounts for both entangling layers, zero ancillas, and one final measurement round. The input and gates are ideal.
+
+[Quantum-Parity-Ancilla-Tradeoff](https://github.com/GoGoKo699/Quantum-Parity-Ancilla-Tradeoff) studies what it costs to return the physical row with its within-sector quantum coherence. Its exact row-depth result isolates the change in task from this destructive decision.
+
 ## Read the science
 
 - [Scientific account](science/README.md)
@@ -34,6 +40,7 @@ Run the finite checks with Python 3:
 
 ```bash
 python3 verification/verify.py
+python3 verification/verify_fixed_fold.py
 ```
 
 The [verification notes](verification/README.md) describe the signed raw-record calculation and fault witnesses. The analytical proofs cover the full parameter range.

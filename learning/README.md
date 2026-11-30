@@ -124,4 +124,4 @@ Return to the admissible records from M10 and the stochastic calculation in M28.
 
 ### M30 · What can a hardware designer conclude from the distances?
 
-Synthesize M13 and M20–M29. For a fixed layout, specify the measured logical observable, direct or routed gate depth, the two fault distances, and the stochastic guarantee. Use the verifier for finite instances and the proofs for statements across patch widths. [Science overview ](../science/README.md) · [Finite checks](../verification/README.md)
+Compare the full fold with and without the staggered row layer. Derive one vertical graph relation from the signed stabilizer and explain why a wrong logical label requires a dual path crossing all rows. Account separately for the direct fold couplers, the extra row gates, and the report-noise assumption. [Staggered threshold](../science/staggered-row-readout.md) · [Finite checks](../verification/README.md)
