@@ -19,3 +19,7 @@ These are finite checks of the [readout construction](../science/readout.md). Th
 ## Finite locality checks
 
 Run `python3 -B verification/check_locality.py` to exhaust all 19,683 fixed product-Pauli patterns at patch distance three and sample seeded nearest-neighbor Clifford layers at patch distances three, five and seven. The checker identifies exact logical Y measurements by binary linear algebra and tests for an undetected flip within a single location.
+
+## Staggered row circuit
+
+Run `python3 verification/verify_fixed_fold.py` from the repository root. The verifier checks the signed row and cross-row relations against the original stabilizer generators, the rank of compatible checks, and the graph face sizes. The optional `--check-masks` prints the finite check matrices. The optional `--noise 1/10` evaluates exact maximum-likelihood success on supported small instances in the period-four family. The [graph argument](../science/staggered-row-readout.md) establishes the threshold for unbounded width.

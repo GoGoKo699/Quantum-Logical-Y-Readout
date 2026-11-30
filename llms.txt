@@ -11,6 +11,8 @@
 - [Independent report noise](science/noise.md): Raw-record likelihood, the full-corner crossover, and the all-width limitation.
 - [Related work](references/RELATED_WORK.md): Folded phase gates, in-place twist fusion, and the planar representation.
 
+- [Staggered readout](science/staggered-row-readout.md): fixed report-noise threshold after the ordinary fold.
+
 ## Learn and verify
 
 - [Learning map](learning/README.md): Thirty dependency-ordered milestones.

@@ -7,4 +7,6 @@ The rotated surface code stores a logical qubit in Pauli checks. A terminal meas
 3. [Nearest-neighbor circuits and fault counts](routing.md) tracks the depth, gates and workspace required to run the paired measurements on a flat square grid.
 4. [Independent report noise](noise.md) gives the full-corner decoding law and the loss of information at fixed nonzero readout noise.
 
+5. [Staggered row readout](staggered-row-readout.md) obtains a fixed report-noise threshold with one extra layer after the full transpose fold.
+
 The [related-work account](../references/RELATED_WORK.md) identifies the pairing operation inherited from folded surface-code gates. The [finite checks](../verification/README.md) compute the raw-record constraints and distance witnesses for concrete patches.

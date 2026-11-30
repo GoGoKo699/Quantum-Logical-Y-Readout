@@ -30,3 +30,7 @@ For example, on a distance-five patch, select three rows and their three matchin
 Gottesman's Pauli and parity tools apply on any stabilizer code. Here the rotated patch supplies the row and column representatives, its planar boundary supplies the product-measurement obstruction, and the two-qubit pairing gives a different readout algebra. The geometry also determines which pairs are available directly and what a local implementation must route. The stochastic analysis then asks whether the distinguishability of the entire record grows at a fixed independent error rate. [Planar obstruction](../science/locality.md) · [Routing](../science/routing.md) · [Independent readout noise](../science/noise.md)
 
 Follow the [30-milestone map](README.md) for a route through these steps.
+
+## From separate rows to a decoding graph
+
+Use Gottesman §4.4 to distinguish which eigenvalues the circuit measures from which signs the classical controller sees. In the [staggered circuit](../science/staggered-row-readout.md), each Bell block gives two independent Pauli coordinates. One carries a row parity increment, and the other gives a cross-row relation between prefix parities. Check the stabilizer identity first, then explain how a logical error requires a path of misleading reports across the patch. The shared [coherent parity route](https://github.com/GoGoKo699/Quantum-Parity-Ancilla-Tradeoff) uses the same distinction between measuring a Pauli and preserving its eigenspace.
