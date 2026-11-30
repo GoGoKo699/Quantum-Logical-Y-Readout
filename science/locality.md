@@ -46,3 +46,16 @@ Use the planar embedding of the code links and surround each singleton and each 
 If the disk is a singleton, change the signs of its two measurement edges. This is a flip of its one Pauli eigenvalue. If it is a Bell pair, change the signs of the two chosen edge bilinears. This defines a parity change on its two raw Bell outputs as described above. In both cases any compatible stabilizer parity uses neither path and is preserved. Any compatible logical-Y parity uses one path and is reversed. The crossing disk therefore gives the required raw outcome change. In the purely product case it costs one terminal bit. With a gate layer it costs at most two terminal bits in a single gate pair, or one terminal bit at an unpaired site. An arbitrary Pauli fault immediately after the gate can flip either or both of its output Pauli signs, implementing the entire change at one location.
 
 The two ideal outcome supports are disjoint, so an outcome change between them always costs at least one bit or location. This proves the claimed exact distances of one for the product terminal model and for the nearest-neighbor fault-location model, as well as the terminal upper bound of two for the latter circuit family.
+
+## A nearest-neighbor example of terminal distance two
+
+Consider the distance-three patch, with coordinates starting at $`(0,0)`$. Use X plaquettes with even upper-left coordinate sum, X boundary pairs at $`\{(0,2),(1,2)\}`$ and $`\{(1,0),(2,0)\}`$, and Z boundary pairs at $`\{(0,0),(0,1)\}`$ and $`\{(2,1),(2,2)\}`$. The remaining two interior plaquettes are Z checks. Logical X is the top row and logical Z the left column.
+
+| Raw bits | Measured Pauli generators |
+|---|---|
+| 1, 2 | $`X_{2,1}Z_{2,2}`$, $`Z_{2,1}X_{2,2}`$ |
+| 3, 4 | $`Z_{1,1}Z_{1,2}`$, $`Y_{1,1}Y_{1,2}`$ |
+| 5, 6 | $`Z_{1,0}Y_{2,0}`$, $`Y_{1,0}Z_{2,0}`$ |
+| 7, 8, 9 | $`Z_{0,0}`$, $`X_{0,1}`$, $`Z_{0,2}`$ |
+
+Each of the first three rows is a Bell measurement on a nearest-neighbor pair. Up to known signs, the products on bit sets $`\{1,2,3,4\}`$, $`\{5,6\}`$ and $`\{3,7,9\}`$ are stabilizers. The product on $`\{4,5,9\}`$ is logical Y up to a stabilizer. Every single flip except bit 8 violates at least one listed stabilizer parity. Flipping bit 8 leaves the displayed logical parity unchanged. No single flip can take one outcome support to the other. The general bound gives terminal distance two, with three simultaneous nearest-neighbor entanglers.

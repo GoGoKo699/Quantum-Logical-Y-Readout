@@ -1,0 +1,19 @@
+# Related work
+
+## Folded surface-code measurements
+
+Jonathan E. Moussa’s [Transversal Clifford gates on folded surface codes](https://doi.org/10.1103/PhysRevA.94.042316) develops constant-depth logical Clifford circuits using a fold of the code. On a paired block the CZ gate maps local $`X`$ measurements to $`X\otimes Z`$ and $`Z\otimes X`$ pullbacks. That is also the measured pair algebra of the circuit here.
+
+Adam Holmes’s [Quantum Logic Codes](https://arxiv.org/abs/2606.13521v1), Sec. IV.1, constructs a single-layer codespace-preserving logical phase gate for the odd rotated surface code. Reading the transverse Pauli after this gate produces a logical $`Y`$ measurement. The full set of transverse logical strings gives disjoint output parity representatives. A partial readout can retain the couplers used by two retained parities and measure a single Pauli product locally on couplers used by only one. The corner circuit here uses ordinary transpose pairs and admits exact raw-record distances, an explicit range cost, and a raw-record independent-noise analysis.
+
+Mark Webber, Simanraj Sadana, Matthew A. Lane, Lucy Jade Robson and Anthony O’Rourke’s [High-Accuracy Propagation-Assisted Local Decoding for Fast Transversal Clifford Circuits](https://arxiv.org/abs/2610.26784v1), Sec. 6, analyzes decoding across a rotated-code phase gate with syndrome history and circuit noise. Our terminal model starts from the codespace and gives the decoder one measurement record.
+
+## In-place logical Y
+
+Craig Gidney’s [Inplace Access to the Surface Code Y Basis](https://doi.org/10.22331/q-2024-04-08-1310) attains distance-preserving $`Y`$ access by fusing diagonal twist defects in $`\lfloor d/2\rfloor+2`$ rounds inside the patch bounding box. It tests stochastic circuit noise with a spacetime syndrome. The one-layer circuits here pay for spatial couplers or SWAPs and rely on a single final record.
+
+## Planar code representation
+
+Sergey Bravyi, Matthias Englbrecht, Robert König and Nolan Peard’s [Correcting coherent errors with surface codes](https://doi.org/10.1038/s41534-018-0106-y), Sec. III, gives the four-Majorana representation, link matching, and corner logical operators used in the [locality proof](../science/locality.md). Here the crossing of two corner paths supplies an ambiguity in the terminal raw record.
+
+The [learning bridge](../learning/ANCHOR.md) uses Daniel Gottesman’s introductory treatment of stabilizers and fault tolerance. It gives the foundations for the parity-check view of the raw record.
