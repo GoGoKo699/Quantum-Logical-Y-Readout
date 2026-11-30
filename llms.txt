@@ -1,0 +1,20 @@
+# Quantum Logical Y Readout
+
+> Terminal logical Y measurement of an ideal encoded qubit in the odd rotated planar surface code. The circuit outputs a classical sign.
+
+## Science
+
+- [Scientific account](science/README.md): Construction, locality, routing, and statistical reliability.
+- [Destructive logical Y readout](science/readout.md): Patch conventions, ideal raw outcome supports, exact fault distances, gate costs, and the one-Bell example.
+- [Locality limits](science/locality.md): Full-record obstruction for fixed product Paulis and for one layer of disjoint nearest-neighbor Clifford pairs.
+- [Routing](science/routing.md): Direct, fully occupied square-grid, and helper-grid implementation costs.
+- [Independent report noise](science/noise.md): Raw-record likelihood, the full-corner crossover, and the all-width limitation.
+- [Related work](references/RELATED_WORK.md): Folded phase gates, in-place twist fusion, and the planar representation.
+
+## Learn and verify
+
+- [Learning map](learning/README.md): Thirty dependency-ordered milestones.
+- [Educational bridge](learning/ANCHOR.md): Gottesman's stabilizer and fault-tolerance review with project-specific examples.
+- [Verification](verification/README.md): Finite, exact GF(2) checks using Python 3 and the standard library.
+
+Readout-bit distance counts flipped terminal outcomes. Fault-location distance counts a two-output Pauli fault as one gate fault. The two quantities use a clean codespace input and the specified terminal circuit. The corner-circuit distance grows with the number of reports, while its optimal decoder loses the signal at a fixed independent bit-flip rate as that number grows.
