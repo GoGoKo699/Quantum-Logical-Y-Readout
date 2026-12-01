@@ -21,7 +21,7 @@ The gate count is optimal for $`r`$ disjoint logical parity reports in one layer
 
 With the same full transpose fold, an added layer of staggered nearest-neighbor Bell blocks makes the logical error exponentially small in the patch width at sufficiently small fixed independent report noise. The [threshold proof](science/staggered-row-readout.md) gives an explicit sufficient rate of 0.2% and accounts for both entangling layers, zero ancillas, and one final measurement round. The input and gates are ideal.
 
-[Quantum-Parity-Ancilla-Tradeoff](https://github.com/GoGoKo699/Quantum-Parity-Ancilla-Tradeoff) studies what it costs to return the physical row with its within-sector quantum coherence. Its exact row-depth result isolates the change in task from this destructive decision.
+Related work in [Quantum-Parity-Ancilla-Tradeoff](https://github.com/GoGoKo699/Quantum-Parity-Ancilla-Tradeoff) gives the exact depth for measuring a folded row and returning the data with its within-sector coherence preserved. The [instrument comparison](references/RELATED_WORK.md#coherent-parity-on-a-folded-row) explains what the extra Bell report reveals.
 
 ## Read the science
 
