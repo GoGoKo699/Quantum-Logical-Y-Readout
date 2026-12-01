@@ -12,6 +12,12 @@ Mark Webber, Simanraj Sadana, Matthew A. Lane, Lucy Jade Robson and Anthony O’
 
 Craig Gidney’s [Inplace Access to the Surface Code Y Basis](https://doi.org/10.22331/q-2024-04-08-1310) attains distance-preserving $`Y`$ access by fusing diagonal twist defects in $`\lfloor d/2\rfloor+2`$ rounds inside the patch bounding box. It tests stochastic circuit noise with a spacetime syndrome. The one-layer circuits here pay for spatial couplers or SWAPs and rely on a single final record.
 
+## Coherent parity on a folded row
+
+[Quantum-Parity-Ancilla-Tradeoff](https://github.com/GoGoKo699/Quantum-Parity-Ancilla-Tradeoff) starts after the same ordinary transpose fold. It measures the parity of an arbitrary row and returns the data, preserving coherence within each parity sector. In [terminal logical Y readout](../science/staggered-row-readout.md#resources-and-comparison), the extra Bell sign supplies cross-row checks for decoding the classical logical sign.
+
+The extra XX measurement changes the quantum output even if its sign is discarded. If a Bell block returned its data, the even-parity input |00⟩ would become an equal mixture of |00⟩ and |11⟩. A coherent ZZ parity measurement fixes |00⟩. [Coherent row instrument and counterexample](https://github.com/GoGoKo699/Quantum-Parity-Ancilla-Tradeoff/blob/cc4d5ebe1994c5ecb2d14879fee096b13603ee6e/science/coherent-row-depth.md#relation-to-terminal-logical-y-readout)
+
 ## Planar code representation
 
 Sergey Bravyi, Matthias Englbrecht, Robert König and Nolan Peard’s [Correcting coherent errors with surface codes](https://doi.org/10.1038/s41534-018-0106-y), Sec. III, gives the four-Majorana representation, link matching, and corner logical operators used in the [locality proof](../science/locality.md). Here the crossing of two corner paths supplies an ambiguity in the terminal raw record.
