@@ -8,9 +8,13 @@ Adam Holmes’s [Quantum Logic Codes](https://arxiv.org/abs/2606.13521v1), Sec. 
 
 Mark Webber, Simanraj Sadana, Matthew A. Lane, Lucy Jade Robson and Anthony O’Rourke’s [High-Accuracy Propagation-Assisted Local Decoding for Fast Transversal Clifford Circuits](https://arxiv.org/abs/2610.26784v1), Sec. 6, analyzes decoding across a rotated-code phase gate with syndrome history and circuit noise. Our terminal model starts from the codespace and gives the decoder one measurement record.
 
+Holmes’s [Theorem 1 and Construction 1](https://arxiv.org/pdf/2606.13521) use pairs $`\{(c,r),(r,c+1)\}`$ with $`0\le r\le c\le d-2`$ and bound the depth-one phase gadget’s circuit fault distance between $`\lceil d/2\rceil`$ and $`d-1`$. On a device supplying ordinary transpose couplers and horizontal or vertical grid edges, the $`(d-1)(d-2)/2`$ shifted pairs with $`c>r`$ require compilation. Their endpoints have Manhattan separation $`2(c-r)+1`$ and are distinct from ordinary transpose pairs. The [staggered circuit](../science/circuit-faults.md) uses the ordinary couplers directly, adds one layer of local row gates, and measures a logical sign destructively.
+
+Marc Serra-Peralta, Mackenzie H. Shaw and Barbara M. Terhal’s [Decoding across Transversal Clifford Gates in the Surface Code](https://doi.org/10.1103/sk5y-25b1) treats circuit-level correlations across sequences of transversal gates with syndrome extraction on the unrotated code. The [terminal threshold argument](../science/circuit-faults.md#fixed-local-stochastic-fault-rate) uses the path-counting method of [Dennis, Kitaev, Landahl and Preskill](https://arxiv.org/abs/quant-ph/0110143) with explicit propagation from physical locations to the terminal report graph. It uses no syndrome history.
+
 ## In-place logical Y
 
-Craig Gidney’s [Inplace Access to the Surface Code Y Basis](https://doi.org/10.22331/q-2024-04-08-1310) attains distance-preserving $`Y`$ access by fusing diagonal twist defects in $`\lfloor d/2\rfloor+2`$ rounds inside the patch bounding box. It tests stochastic circuit noise with a spacetime syndrome. The one-layer circuits here pay for spatial couplers or SWAPs and rely on a single final record.
+Craig Gidney’s [Inplace Access to the Surface Code Y Basis](https://doi.org/10.22331/q-2024-04-08-1310) attains distance-preserving $`Y`$ access by fusing diagonal twist defects in $`\lfloor d/2\rfloor+2`$ rounds inside the patch bounding box. It tests stochastic circuit noise with a spacetime syndrome. The terminal circuits here pay for spatial couplers or SWAPs and rely on a single final record.
 
 ## Coherent parity on a folded row
 

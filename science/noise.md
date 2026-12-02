@@ -28,4 +28,4 @@ Suppose the decoder is also given all ideal reports in the two wings outside the
 
 The decoder with the extra ideal information therefore sees $`r`$ independent parity observations with bias $`(1-2p)^r`$. At fixed $`0\lt p\lt 1/2`$, its optimum success tends to $`1/2`$ if $`r\to\infty`$. For bounded $`r`$, its success is bounded away from one because each parity can flip with nonzero probability. This upper bounds the full noisy-record decoder and precludes asymptotically reliable decoding for any choice of $`r`$ at fixed $`p`$ in this family.
 
-The [staggered row circuit](staggered-row-readout.md) replaces some of the final product reports with Bell reports. Its additional cross-row constraints give a fixed-noise threshold with the same transpose fold.
+The [staggered row circuit](staggered-row-readout.md) replaces some of the final product reports with Bell reports. Its additional cross-row constraints give a fixed-noise threshold with the same transpose fold, including under [local-stochastic circuit faults](circuit-faults.md).

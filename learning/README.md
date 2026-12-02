@@ -124,4 +124,4 @@ Return to the admissible records from M10 and the stochastic calculation in M28.
 
 ### M30 · What can a hardware designer conclude from the distances?
 
-Compare the full fold with and without the staggered row layer. Derive one vertical graph relation from the signed stabilizer and explain why a wrong logical label requires a dual path crossing all rows. Account separately for the direct fold couplers, the extra row gates, and the report-noise assumption. [Staggered threshold](../science/staggered-row-readout.md) · [Finite checks](../verification/README.md)
+Compare the full fold with and without the staggered row layer. Trace a fold-gate fault to its row and cross-row reports. Use M23 and M29 to explain why the exact location distance and the fixed-rate decoder guarantee require different arguments. Derive the row lower bound, identify the anti-diagonal witness, and relate the dual path to the number of faulty locations. Account for the direct fold couplers and the extra row gates. [Report graph](../science/staggered-row-readout.md#the-report-graph) · [Circuit faults](../science/circuit-faults.md) · [Finite checks](../verification/README.md)

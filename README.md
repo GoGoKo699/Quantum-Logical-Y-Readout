@@ -10,6 +10,7 @@ Whenever fixed single-qubit Pauli measurements give an exact logical Y readout, 
 | One layer of disjoint nearest-neighbor Clifford gates | One per selected pair | At most 2 | 1 |
 | [One Bell pair at Manhattan distance 2](science/readout.md#a-single-bell-gate-at-location-distance-two) | 1 | 2 | 2 |
 | [Corner circuit with $`r`$ reports](science/readout.md#a-one-layer-circuit-with-tunable-distance) | $`r(r-1)/2`$ | $`r`$ | $`\lceil r/2\rceil`$ |
+| [Staggered row circuit](science/circuit-faults.md) | $`d(d-1)/2+(d-1)^2/4`$ | $`d`$ | $`(d+1)/2`$ |
 
 The distances count the fewest faults that connect opposite-label ideal records. In the location model, a faulty two-qubit gate may apply a Pauli to both outputs, and a faulty measurement flips one returned bit.
 
@@ -19,7 +20,7 @@ The gate count is optimal for $`r`$ disjoint logical parity reports in one layer
 
 ## A threshold from one extra row layer
 
-With the same full transpose fold, an added layer of staggered nearest-neighbor Bell blocks makes the logical error exponentially small in the patch width at sufficiently small fixed independent report noise. The [threshold proof](science/staggered-row-readout.md) gives an explicit sufficient rate of 0.2% and accounts for both entangling layers, zero ancillas, and one final measurement round. The input and gates are ideal.
+An added layer of staggered nearest-neighbor Bell blocks links the full transpose fold’s row parities. A planar decoder uses these links to make logical errors exponentially rare at sufficiently small fixed error rates. The [circuit-fault analysis](science/circuit-faults.md) covers correlated Pauli faults at the gate and idle locations and flips at final readout. The exact fault-location distance is $`(d+1)/2`$. With ideal gates, the [report-only threshold proof](science/staggered-row-readout.md) gives an explicit sufficient rate of 0.2%. Both results use an ideal encoded input, direct transpose couplers, zero ancillas, and one final measurement round.
 
 Related work in [Quantum-Parity-Ancilla-Tradeoff](https://github.com/GoGoKo699/Quantum-Parity-Ancilla-Tradeoff) gives the exact depth for measuring a folded row and returning the data with its within-sector coherence preserved. The [instrument comparison](references/RELATED_WORK.md#coherent-parity-on-a-folded-row) explains what the extra Bell report reveals.
 
@@ -30,17 +31,19 @@ Related work in [Quantum-Parity-Ancilla-Tradeoff](https://github.com/GoGoKo699/Q
 - [Why locality limits a single layer](science/locality.md)
 - [Routing and fault propagation](science/routing.md)
 - [Independent readout noise and optimal decoding](science/noise.md)
+- [Exact staggered circuit distance and fault threshold](science/circuit-faults.md)
 - [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib)
 
 ## Learn and reproduce
 
-The [30-milestone route](learning/README.md) begins with Pauli checks and ends with the two fault models and their hardware consequences. The [Gottesman bridge](learning/ANCHOR.md) connects stabilizer and fault-tolerance foundations to the exact readout task.
+The [30-milestone route](learning/README.md) begins with Pauli checks and ends with circuit faults and their consequences for the decoder and hardware. The [Gottesman bridge](learning/ANCHOR.md) connects stabilizer and fault-tolerance foundations to the exact readout task.
 
 Run the finite checks with Python 3:
 
 ```bash
 python3 verification/verify.py
 python3 verification/verify_fixed_fold.py
+python3 verification/verify_circuit_faults.py
 ```
 
 The [verification notes](verification/README.md) describe the signed raw-record calculation and fault witnesses. The analytical proofs cover the full parameter range.
