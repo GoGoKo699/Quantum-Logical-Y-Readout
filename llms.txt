@@ -9,9 +9,9 @@
 - [Locality limits](science/locality.md): Full-record obstruction for fixed product Paulis and for one layer of disjoint nearest-neighbor Clifford pairs.
 - [Routing](science/routing.md): Direct, fully occupied square-grid, and helper-grid implementation costs.
 - [Independent report noise](science/noise.md): Raw-record likelihood, the full-corner crossover, and the all-width limitation.
+- [Staggered readout](science/staggered-row-readout.md): Report graph and report-noise threshold after the ordinary fold.
+- [Circuit faults](science/circuit-faults.md): Propagation, exact location distance, local-stochastic threshold and polynomial planar decoding.
 - [Related work](references/RELATED_WORK.md): Folded phase gates, in-place twist fusion, and the planar representation.
-
-- [Staggered readout](science/staggered-row-readout.md): fixed report-noise threshold after the ordinary fold.
 
 ## Learn and verify
 
@@ -19,4 +19,4 @@
 - [Educational bridge](learning/ANCHOR.md): Gottesman's stabilizer and fault-tolerance review with project-specific examples.
 - [Verification](verification/README.md): Finite, exact GF(2) checks using Python 3 and the standard library.
 
-Readout-bit distance counts flipped terminal outcomes. Fault-location distance counts a two-output Pauli fault as one gate fault. The two quantities use a clean codespace input and the specified terminal circuit. The corner-circuit distance grows with the number of reports, while its optimal decoder loses the signal at a fixed independent bit-flip rate as that number grows.
+Readout-bit distance counts flipped terminal outcomes. Fault-location distance counts a two-output Pauli fault as one gate fault. The full corner’s optimal decoder loses the signal at a fixed independent report-flip rate. The staggered circuit adds cross-row checks and has exact location distance `(d+1)/2` on the direct coupler graph, with a sufficiently small fixed local-stochastic fault rate across gates, idles and reports.

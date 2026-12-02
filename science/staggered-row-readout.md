@@ -1,6 +1,6 @@
 # A report-noise threshold after the ordinary fold
 
-The full-corner circuit applies the ordinary transpose-pair Clifford fold and then measures each data qubit. At fixed independent report noise its raw record loses the logical signal as the patch grows. An extra layer of disjoint, horizontal Bell measurements makes this circuit reliable at sufficiently small fixed report noise. The construction uses the supplied odd rotated patch, the same fold couplers, and no additional qubits.
+The full-corner circuit applies the ordinary transpose-pair Clifford fold and then measures each data qubit. At fixed independent report noise its raw record loses the logical signal as the patch grows. An extra layer of disjoint, horizontal Bell measurements makes this circuit reliable at sufficiently small fixed report noise. The construction uses the supplied odd rotated patch, the same fold couplers, and no additional qubits. The [circuit-fault analysis](circuit-faults.md) treats Pauli faults at the gates and idles as well as final report flips.
 
 ## Circuit and stabilizer relations
 
