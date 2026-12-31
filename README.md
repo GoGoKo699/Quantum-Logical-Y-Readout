@@ -18,6 +18,10 @@ The corner circuit takes $`r`$ rows and columns from the corner of a $`d\times d
 
 The gate count is optimal for $`r`$ disjoint logical parity reports in one layer. The optimum over all decoders is open. [For this corner circuit](science/noise.md), increasing $`r`$ at a fixed nonzero independent bit-flip rate makes the best possible decision approach a coin flip, even with the full record.
 
+## [Logical Y with weak detectors](science/weak-logical-y.md)
+
+At detector bias η tending to zero with Lη diverging, the optimal depth for success 3/4 has order 1/η. Four single flips defeat the direct diagonal pattern. The [joint analysis](science/weak-logical-y.md) connects this model with [Toric-Logical-Readout](https://github.com/GoGoKo699/Toric-Logical-Readout).
+
 ## A threshold from one extra row layer
 
 An added layer of staggered nearest-neighbor Bell blocks links the full transpose fold’s row parities. A planar decoder uses these links to make logical errors exponentially rare at sufficiently small fixed error rates. The [circuit-fault analysis](science/circuit-faults.md) covers correlated Pauli faults at the gate and idle locations and flips at final readout. The exact fault-location distance is $`(d+1)/2`$. With ideal gates, the [report-only threshold proof](science/staggered-row-readout.md) gives an explicit sufficient rate of 0.2%. Both results use an ideal encoded input, direct transpose couplers, zero ancillas, and one final measurement round.

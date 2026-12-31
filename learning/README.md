@@ -125,3 +125,7 @@ Return to the admissible records from M10 and the stochastic calculation in M28.
 ### M30 · What can a hardware designer conclude from the distances?
 
 Compare the full fold with and without the staggered row layer. Trace a fold-gate fault to its row and cross-row reports. Use M23 and M29 to explain why the exact location distance and the fixed-rate decoder guarantee require different arguments. Derive the row lower bound, identify the anti-diagonal witness, and relate the dual path to the number of faulty locations. Account for the direct fold couplers and the extra row gates. [Report graph](../science/staggered-row-readout.md#the-report-graph) · [Circuit faults](../science/circuit-faults.md) · [Finite checks](../verification/README.md)
+
+## Applying the final milestone to [logical y with weak detectors](../science/weak-logical-y.md)
+
+Use John Watrous, [*The Theory of Quantum Information*, chapter 3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) (Cambridge, 2018) for the operational meaning of trace distance and fidelity. Test the diagonal pattern on five rows. Trace the short logical errors to the corners before choosing a coarse scale. Compare your calculation with the [finite check](../verification/check_weak_logical_y.py).
